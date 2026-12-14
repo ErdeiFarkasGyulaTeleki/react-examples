@@ -24,6 +24,8 @@ export default function ReflexGame() {
             const reactionTime = Date.now() - timeStart.current;
             alert(`Your reaction time is ${reactionTime} ms`);
             setScore(reactionTime);
+        } else {
+            alert("Wait for the target to appear!");
         }
     };
 
@@ -35,7 +37,7 @@ export default function ReflexGame() {
                     Start Game
                 </button>
                 <div className={`target ${status}`} onClick={targetFire}></div>
-                <div className="score">Score: 0</div>
+                <div className="score">Score: {score}</div>
             </div>
         </main>
     );
