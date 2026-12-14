@@ -13,6 +13,8 @@ export default function ReflexGame() {
         return () => {
             clearTimeout(waitingTimeout.current);
             clearTimeout(reactionTimeout.current);
+
+            setScore(parseInt(sessionStorage.getItem("reflexScore"), 10));
         };
     }, []);
 
@@ -39,8 +41,10 @@ export default function ReflexGame() {
             clearTimeout(reactionTimeout.current);
             setStatus("idle");
             const reactionTime = Date.now() - timeStart.current;
-            alert(`Your reaction time is ${reactionTime} ms`);
             setScore(reactionTime);
+            alert(`Your reaction time is ${reactionTime} ms`);
+
+            sessionStorage.setItem("reflexScore", reactionTime);
         } else {
             alert("Wait for the target to appear!");
         }
