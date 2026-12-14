@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 
 import "./Reflex.css";
 
@@ -6,13 +6,29 @@ export default function ReflexGame() {
     const [status, setStatus] = useState("idle");
     const [score, setScore] = useState(0);
     const timeStart = useRef(null);
+    const waitingTimeout = useRef(null);
+    const reactionTimeout = useRef(null);
+
+    useEffect(() => {
+        return () => {
+            clearTimeout(waitingTimeout.current);
+            clearTimeout(reactionTimeout.current);
+        };
+    }, []);
 
     const startGame = () => {
+        clearTimeout(waitingTimeout.current);
+        clearTimeout(reactionTimeout.current);
         setStatus("waiting");
-        setTimeout(
+        waitingTimeout.current = setTimeout(
             () => {
                 setStatus("ready");
                 timeStart.current = Date.now();
+                reactionTimeout.current = setTimeout(() => {
+                    setStatus("idle");
+                    setScore(5000);
+                    alert("Too slow!");
+                }, 5000);
             },
             Math.random() * 2000 + 1000,
         );
@@ -20,6 +36,7 @@ export default function ReflexGame() {
 
     const targetFire = () => {
         if (status === "ready") {
+            clearTimeout(reactionTimeout.current);
             setStatus("idle");
             const reactionTime = Date.now() - timeStart.current;
             alert(`Your reaction time is ${reactionTime} ms`);
